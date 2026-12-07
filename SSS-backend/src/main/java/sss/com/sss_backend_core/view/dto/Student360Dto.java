@@ -15,11 +15,14 @@ public class Student360Dto {
     private Integer admissionYear;
     private Double cpa;
     private String status;
+    private Integer accumulatedCredits;
+    private Integer debtCredits;
 
     // 2. Chỉ số tổng hợp chéo (Derived Metrics cho Decision Support)
     private int totalLmsWarnings;
     private Double averageInternshipScore;
     private String academicRiskLevel; // LOW, MEDIUM, HIGH
+    
 
     // 3. Dữ liệu chi tiết từ 3 nguồn còn lại
     private AdmissionSummaryDto admission;
@@ -29,9 +32,10 @@ public class Student360Dto {
     public Student360Dto() {
     }
 
-    public Student360Dto(String studentId, String Name, String email, String major,
-                         String className, Integer admissionYear, Double cpa, String status,
-                         int totalLmsWarnings, Double averageInternshipScore, String academicRiskLevel,
+    public Student360Dto(String studentId, String name, String email, String major,
+                         String className, Integer admissionYear, Double cpa, String status, 
+                         Integer accumulatedCredits, Integer debtCredits, int totalLmsWarnings, 
+                         Double averageInternshipScore, String academicRiskLevel,
                          AdmissionSummaryDto admission, List<LmsActivitySummaryDto> lmsActivities,
                          List<InternshipSummaryDto> internships) {
         this.studentId = studentId;
@@ -42,6 +46,8 @@ public class Student360Dto {
         this.admissionYear = admissionYear;
         this.cpa = cpa;
         this.status = status;
+        this.accumulatedCredits = accumulatedCredits;
+        this.debtCredits = debtCredits;
         this.totalLmsWarnings = totalLmsWarnings;
         this.averageInternshipScore = averageInternshipScore;
         this.academicRiskLevel = academicRiskLevel;
@@ -73,6 +79,14 @@ public class Student360Dto {
 
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+
+    public Integer getAccumulatedCredits() { return accumulatedCredits; }
+
+    public void setAccumulatedCredits(Integer accumulatedCredits) { this.accumulatedCredits = accumulatedCredits; }
+
+    public Integer getDebtCredits() { return debtCredits; }
+
+    public void setDebtCredits(Integer debtCredits) { this.debtCredits = debtCredits; }
 
     public int getTotalLmsWarnings() { return totalLmsWarnings; }
     public void setTotalLmsWarnings(int totalLmsWarnings) { this.totalLmsWarnings = totalLmsWarnings; }

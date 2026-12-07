@@ -202,3 +202,32 @@ IF NOT EXISTS (SELECT 1 FROM dbo.internship_records WHERE external_placement_id 
     INSERT INTO dbo.internship_records (external_placement_id, student_id, company_name, position_title, semester, status, mentor_name, evaluation_score, mentor_feedback, start_date, end_date, last_synced_at)
     VALUES ('ENT-2026-01', '20221234', N'Viettel Digital', N'Backend Engineer Intern', '20261', 'COMPLETED', N'Phạm Minh Tuấn', 9.2, N'Nắm vững kiến trúc hệ thống, xử lý API tốt', '2026-06-01', '2026-08-30', SYSDATETIME());
 GO
+
+IF COL_LENGTH('dbo.students', 'accumulated_credits') IS NULL
+    ALTER TABLE dbo.students ADD accumulated_credits INT NULL;
+
+IF COL_LENGTH('dbo.students', 'debt_credits') IS NULL
+    ALTER TABLE dbo.students ADD debt_credits INT NULL;
+GO
+
+-- Cập nhật cho sinh viên đã có
+UPDATE dbo.students
+SET accumulated_credits = 96, debt_credits = 0
+WHERE student_id = '20221234';
+
+-- Thêm sinh viên 20230001 khớp với màn hình Frontend
+IF NOT EXISTS (SELECT 1 FROM dbo.students WHERE student_id = '20230001')
+BEGIN
+    INSERT INTO dbo.students (
+        student_id, full_name, email, major, class_name, department,
+        admission_year, cpa, status, national_id,
+        accumulated_credits, debt_credits, last_synced_at
+    )
+    VALUES (
+        '20230001', N'Nguyễn Văn A', 'a.nv230001@sis.hust.edu.vn',
+        N'Khoa học máy tính', N'IT1-K68', N'Trường CNTT&TT',
+        2023, 1.78, 'WARNING_1', '001205001234',
+        68, 14, SYSDATETIME()
+    );
+END
+GO

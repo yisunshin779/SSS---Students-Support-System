@@ -77,6 +77,8 @@ public class Student360Service {
                 student.getAdmissionYear(),
                 student.getCpa(),
                 student.getStatus(),
+                student.getAccumulatedCredits(),
+                student.getDebtCredits(),
                 totalWarnings,
                 avgInternshipScore,
                 riskLevel,

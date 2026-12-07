@@ -49,25 +49,34 @@ public class Student {
     @Column(name = "status", length = 30)
     private String status; // VD: ACTIVE, WARNING_1, SUSPENDED, GRADUATED
 
+    @Column(name = "accumulated_credits")
+    private Integer accumulatedCredits;
+
+    @Column(name = "debt_credits")
+    private Integer debtCredits;
+
     // JPA bắt buộc phải có constructor không tham số
     public Student() {
     }
 
     // Constructor đầy đủ (thứ tự trùng thứ tự các trường ở trên)
-    public Student(String studentId, String name, String major, String className,
-                   String department, Integer admissionYear, LocalDateTime lastSyncedAt,
-                   Double cpa, String nationalId, String email, String status) {
+    public Student(String studentId, String name, String email, String major,
+                   String className, String department, Integer admissionYear,
+                   Double cpa, String status, String nationalId,
+                   Integer accumulatedCredits, Integer debtCredits, LocalDateTime lastSyncedAt) {
         this.studentId = studentId;
         this.name = name;
+        this.email = email;
         this.major = major;
         this.className = className;
         this.department = department;
         this.admissionYear = admissionYear;
-        this.lastSyncedAt = lastSyncedAt;
         this.cpa = cpa;
-        this.nationalId = nationalId;
-        this.email = email;
         this.status = status;
+        this.nationalId = nationalId;
+        this.accumulatedCredits = accumulatedCredits;
+        this.debtCredits = debtCredits;
+        this.lastSyncedAt = lastSyncedAt;
     }
 
     public String getStudentId() {
@@ -153,7 +162,24 @@ public class Student {
     public String getStatus() { 
         return status; 
     }
+
     public void setStatus(String status) { 
         this.status = status; 
+    }
+
+    public Integer getAccumulatedCredits() {
+        return accumulatedCredits;
+    }
+
+    public void setAccumulatedCredits(Integer accumulatedCredits) {
+        this.accumulatedCredits = accumulatedCredits;
+    }
+
+    public Integer getDebtCredits() {
+        return debtCredits;
+    }
+
+    public void setDebtCredits(Integer debtCredits) {
+        this.debtCredits = debtCredits;
     }
 }
