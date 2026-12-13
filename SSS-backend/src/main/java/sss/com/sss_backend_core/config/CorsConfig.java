@@ -13,11 +13,11 @@ public class CorsConfig implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/api/**") // Áp dụng cho toàn bộ endpoint bắt đầu bằng /api/
-                .allowedOrigins(allowedOrigins)
-                .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
-                .allowedHeaders("*") // Cho phép các header như Content-Type, Authorization
-                .allowCredentials(true) // Cho phép gửi kèm Cookie hoặc JWT header
-                .maxAge(3600); // Cache kết quả Preflight trong 1 giờ để giảm request OPTIONS thừa
+        registry.addMapping("/**")
+        .allowedOrigins(allowedOrigins)
+        .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+        .allowedHeaders("*")
+        .allowCredentials(true)
+        .maxAge(3600);
     }
 }
