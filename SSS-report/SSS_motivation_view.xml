@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd"
+       identifier="id-model-sss-motivation">
+  <name xml:lang="vi">SSS Architecture Vision - Motivation Layer</name>
+
+  <elements>
+    <!-- Stakeholders -->
+    <element identifier="id-st-sv" xsi:type="Stakeholder">
+      <name xml:lang="vi">Sinh viên (và Phụ huynh)</name>
+    </element>
+    <element identifier="id-st-cvht" xsi:type="Stakeholder">
+      <name xml:lang="vi">Cố vấn học tập (CVHT)</name>
+    </element>
+    <element identifier="id-st-bdt" xsi:type="Stakeholder">
+      <name xml:lang="vi">Ban Đào tạo</name>
+    </element>
+    <element identifier="id-st-ds" xsi:type="Stakeholder">
+      <name xml:lang="vi">Data Steward</name>
+    </element>
+
+    <!-- Drivers -->
+    <element identifier="id-dr-1" xsi:type="Driver">
+      <name xml:lang="vi">Dữ liệu phân mảnh &amp; Đa định danh (Data Silos)</name>
+    </element>
+    <element identifier="id-dr-2" xsi:type="Driver">
+      <name xml:lang="vi">Độ trễ cao trong phát hiện &amp; cảnh báo học vụ</name>
+    </element>
+    <element identifier="id-dr-3" xsi:type="Driver">
+      <name xml:lang="vi">Thiếu cơ chế đối soát lỗi &amp; khiếu nại tập trung</name>
+    </element>
+
+    <!-- Goals -->
+    <element identifier="id-gl-1" xsi:type="Goal">
+      <name xml:lang="vi">G-01: Hợp nhất Hồ sơ Sinh viên 360° (Golden Record)</name>
+    </element>
+    <element identifier="id-gl-2" xsi:type="Goal">
+      <name xml:lang="vi">G-02: Giảm độ trễ cảnh báo, can thiệp học vụ sớm</name>
+    </element>
+    <element identifier="id-gl-3" xsi:type="Goal">
+      <name xml:lang="vi">G-03: Minh bạch hóa đối soát dữ liệu &amp; khiếu nại</name>
+    </element>
+
+    <!-- Requirements -->
+    <element identifier="id-rq-1" xsi:type="Requirement">
+      <name xml:lang="vi">FR-01, FR-08, NFR-02: Đồng bộ &amp; Ánh xạ định danh đa nguồn</name>
+    </element>
+    <element identifier="id-rq-2" xsi:type="Requirement">
+      <name xml:lang="vi">FR-02, FR-04, NFR-01: Dashboard 360° &amp; Cảnh báo sớm (&lt;30p)</name>
+    </element>
+    <element identifier="id-rq-3" xsi:type="Requirement">
+      <name xml:lang="vi">FR-03, FR-06, FR-07: Quy trình đối soát ngoại lệ &amp; Khiếu nại</name>
+    </element>
+    <element identifier="id-rq-4" xsi:type="Requirement">
+      <name xml:lang="vi">NFR-03, NFR-04: Bảo mật SSO/RBAC, Che CCCD &amp; Audit Log</name>
+    </element>
+  </elements>
+
+  <relationships>
+    <!-- Stakeholder -> Driver (Association) -->
+    <relationship identifier="id-rel-1" xsi:type="Association" source="id-st-sv" target="id-dr-1"/>
+    <relationship identifier="id-rel-2" xsi:type="Association" source="id-st-sv" target="id-dr-2"/>
+    <relationship identifier="id-rel-3" xsi:type="Association" source="id-st-cvht" target="id-dr-1"/>
+    <relationship identifier="id-rel-4" xsi:type="Association" source="id-st-cvht" target="id-dr-2"/>
+    <relationship identifier="id-rel-5" xsi:type="Association" source="id-st-bdt" target="id-dr-2"/>
+    <relationship identifier="id-rel-6" xsi:type="Association" source="id-st-bdt" target="id-dr-3"/>
+    <relationship identifier="id-rel-7" xsi:type="Association" source="id-st-ds" target="id-dr-1"/>
+    <relationship identifier="id-rel-8" xsi:type="Association" source="id-st-ds" target="id-dr-3"/>
+
+    <!-- Driver -> Goal (Influence +) -->
+    <relationship identifier="id-rel-9" xsi:type="Influence" source="id-dr-1" target="id-gl-1" modifier="+"/>
+    <relationship identifier="id-rel-10" xsi:type="Influence" source="id-dr-2" target="id-gl-2" modifier="+"/>
+    <relationship identifier="id-rel-11" xsi:type="Influence" source="id-dr-3" target="id-gl-3" modifier="+"/>
+
+    <!-- Requirement -> Goal (Realization) -->
+    <relationship identifier="id-rel-12" xsi:type="Realization" source="id-rq-1" target="id-gl-1"/>
+    <relationship identifier="id-rel-13" xsi:type="Realization" source="id-rq-2" target="id-gl-2"/>
+    <relationship identifier="id-rel-14" xsi:type="Realization" source="id-rq-3" target="id-gl-3"/>
+    <relationship identifier="id-rel-15" xsi:type="Realization" source="id-rq-4" target="id-gl-1"/>
+    <relationship identifier="id-rel-16" xsi:type="Realization" source="id-rq-4" target="id-gl-3"/>
+  </relationships>
+
+  <views>
+    <diagrams>
+      <view identifier="id-view-motivation" xsi:type="Diagram">
+        <name xml:lang="vi">1.4. Tầm nhìn Kiến trúc (Motivation Layer)</name>
+
+        <!-- Column 1: Stakeholders -->
+        <node identifier="id-n-st-sv" elementRef="id-st-sv" xsi:type="Element" x="40" y="50" w="170" h="65"/>
+        <node identifier="id-n-st-cvht" elementRef="id-st-cvht" xsi:type="Element" x="40" y="150" w="170" h="65"/>
+        <node identifier="id-n-st-bdt" elementRef="id-st-bdt" xsi:type="Element" x="40" y="250" w="170" h="65"/>
+        <node identifier="id-n-st-ds" elementRef="id-st-ds" xsi:type="Element" x="40" y="350" w="170" h="65"/>
+
+        <!-- Column 2: Drivers -->
+        <node identifier="id-n-dr-1" elementRef="id-dr-1" xsi:type="Element" x="290" y="70" w="210" h="75"/>
+        <node identifier="id-n-dr-2" elementRef="id-dr-2" xsi:type="Element" x="290" y="200" w="210" h="75"/>
+        <node identifier="id-n-dr-3" elementRef="id-dr-3" xsi:type="Element" x="290" y="330" w="210" h="75"/>
+
+        <!-- Column 3: Goals -->
+        <node identifier="id-n-gl-1" elementRef="id-gl-1" xsi:type="Element" x="580" y="70" w="220" h="75"/>
+        <node identifier="id-n-gl-2" elementRef="id-gl-2" xsi:type="Element" x="580" y="200" w="220" h="75"/>
+        <node identifier="id-n-gl-3" elementRef="id-gl-3" xsi:type="Element" x="580" y="330" w="220" h="75"/>
+
+        <!-- Column 4: Requirements -->
+        <node identifier="id-n-rq-1" elementRef="id-rq-1" xsi:type="Element" x="880" y="50" w="230" h="75"/>
+        <node identifier="id-n-rq-2" elementRef="id-rq-2" xsi:type="Element" x="880" y="160" w="230" h="75"/>
+        <node identifier="id-n-rq-3" elementRef="id-rq-3" xsi:type="Element" x="880" y="270" w="230" h="75"/>
+        <node identifier="id-n-rq-4" elementRef="id-rq-4" xsi:type="Element" x="880" y="380" w="230" h="75"/>
+
+        <!-- Connections -->
+        <connection identifier="id-c-1" relationshipRef="id-rel-1" xsi:type="Relationship" source="id-n-st-sv" target="id-n-dr-1"/>
+        <connection identifier="id-c-2" relationshipRef="id-rel-2" xsi:type="Relationship" source="id-n-st-sv" target="id-n-dr-2"/>
+        <connection identifier="id-c-3" relationshipRef="id-rel-3" xsi:type="Relationship" source="id-n-st-cvht" target="id-n-dr-1"/>
+        <connection identifier="id-c-4" relationshipRef="id-rel-4" xsi:type="Relationship" source="id-n-st-cvht" target="id-n-dr-2"/>
+        <connection identifier="id-c-5" relationshipRef="id-rel-5" xsi:type="Relationship" source="id-n-st-bdt" target="id-n-dr-2"/>
+        <connection identifier="id-c-6" relationshipRef="id-rel-6" xsi:type="Relationship" source="id-n-st-bdt" target="id-n-dr-3"/>
+        <connection identifier="id-c-7" relationshipRef="id-rel-7" xsi:type="Relationship" source="id-n-st-ds" target="id-n-dr-1"/>
+        <connection identifier="id-c-8" relationshipRef="id-rel-8" xsi:type="Relationship" source="id-n-st-ds" target="id-n-dr-3"/>
+
+        <connection identifier="id-c-9" relationshipRef="id-rel-9" xsi:type="Relationship" source="id-n-dr-1" target="id-n-gl-1"/>
+        <connection identifier="id-c-10" relationshipRef="id-rel-10" xsi:type="Relationship" source="id-n-dr-2" target="id-n-gl-2"/>
+        <connection identifier="id-c-11" relationshipRef="id-rel-11" xsi:type="Relationship" source="id-n-dr-3" target="id-n-gl-3"/>
+
+        <connection identifier="id-c-12" relationshipRef="id-rel-12" xsi:type="Relationship" source="id-n-rq-1" target="id-n-gl-1"/>
+        <connection identifier="id-c-13" relationshipRef="id-rel-13" xsi:type="Relationship" source="id-n-rq-2" target="id-n-gl-2"/>
+        <connection identifier="id-c-14" relationshipRef="id-rel-14" xsi:type="Relationship" source="id-n-rq-3" target="id-n-gl-3"/>
+        <connection identifier="id-c-15" relationshipRef="id-rel-15" xsi:type="Relationship" source="id-n-rq-4" target="id-n-gl-1"/>
+        <connection identifier="id-c-16" relationshipRef="id-rel-16" xsi:type="Relationship" source="id-n-rq-4" target="id-n-gl-3"/>
+      </view>
+    </diagrams>
+  </views>
+</model>
